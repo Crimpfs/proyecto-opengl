@@ -64,6 +64,26 @@ public:
 
         glLineWidth(1.0f);      
     }
+
+    /*
+     void graficarSuelo() {
+        glColor3f(0.3, 0.3, 0.3);  // Color del suelo
+        glNormal3f(0.0, 1.0, 0.0); // Normal hacia arriba para reflejar la luz
+        glBegin(GL_QUADS);
+        int limites = 40;
+        int separacion = 2;
+        for (int x = -limites; x < limites; x += separacion) {
+            for (int z = -limites; z < limites; z += separacion) {
+                glVertex3f((float)x,              -0.01f, (float)z);
+                glVertex3f((float)x + separacion, -0.01f, (float)z);
+                glVertex3f((float)x + separacion, -0.01f, (float)z + separacion);
+                glVertex3f((float)x,              -0.01f, (float)z + separacion);
+            }
+        }
+        glEnd();
+    }   
+    */
+
 };
 
 extern escena miEscena;

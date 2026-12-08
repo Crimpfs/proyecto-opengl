@@ -6,7 +6,6 @@
 extern int camaraSeleccionada;
 extern bool arrastrando;
 extern int mouseAnteriorX, mouseAnteriorY;
-extern int tiempoUltimoClic, viewportUltimoClic;
 
 int detectarCamara(int mouseX, int mouseY);
 void teclasNormales(unsigned char key, int x, int y);

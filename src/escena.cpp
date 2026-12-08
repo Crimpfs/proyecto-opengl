@@ -5,11 +5,16 @@
 #include <GL/gl.h>
 #include <GL/glut.h>
 
+
 escena miEscena;
-Sol miSol(0.0, 25.0, 15.0, 5.0); 
+Sol miSol(0.0, 8.0, 15.0, 2.0,0); 
+Objeto* entidades[] = { &miNave, &miSol };
+const int numEntidades = 2;
 
 void animacionescena() {
-    miNave.animar();
+    for (int k = 0; k < numEntidades; k++) {
+        entidades[k]->animar();
+    }
     glutPostRedisplay();
 }
 
@@ -41,7 +46,7 @@ void inicializar() {
 void graficar() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); 
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 7; i++) {
         glMatrixMode(GL_MODELVIEW);
         glLoadIdentity(); 
         glEnable(GL_DEPTH_TEST);
@@ -52,7 +57,7 @@ void graficar() {
         miSol.dibujar();      
 
         glEnable(GL_LIGHTING);
-        for (int j = 0; j < 6; j++) {
+        for (int j = 0; j < 7; j++) {
             if (j != i) camaras[j].dibujar();
         }
 /*
@@ -61,13 +66,9 @@ void graficar() {
         glutSolidTeapot(3.0);
         glPopMatrix();
 */
+        miNave.dibujar();
 
-        glPushMatrix();
-            glTranslatef(miNave.getX(), miNave.getY(), miNave.getZ());
-            glRotatef(-miNave.getYaw(), 0.0, 1.0, 0.0);
-            glScalef(0.5, 0.5, 0.5);
-            miNave.dibujar();
-        glPopMatrix();
+     // miEscena.graficarSuelo();
 
         glDisable(GL_LIGHTING);
         miEscena.graficarCuadricula();

@@ -8,7 +8,7 @@ bool arrastrando    = false;
 int mouseAnteriorX  = 0;
 int mouseAnteriorY  = 0;
 
-
+/*
 int detectarCamara(int mouseX, int mouseY) {
     int yDesdeAbajo = alto - mouseY;
     if (yDesdeAbajo >= alto / 2) {
@@ -20,8 +20,31 @@ int detectarCamara(int mouseX, int mouseY) {
     return 2;
 }
 
+*/
+
+int detectarCamara(int mouseX, int mouseY) {
+    int yDesdeAbajo = alto - mouseY;
+    int corte_x = (ancho * 3) / 4;
+    int corte_y = alto / 3;
+    if (mouseX >= corte_x) {
+        if (yDesdeAbajo >= (alto * 2) / 3) return 1;
+        if (yDesdeAbajo >= corte_y)        return 2;
+        return 3;                                    
+    } 
+    else {
+        if (yDesdeAbajo >= corte_y) {
+            return 0; 
+        } 
+        else {
+            if (mouseX < ancho / 4) return 4; 
+            if (mouseX < ancho / 2) return 5; 
+            return 6;                         
+        }
+    }
+}
+
 void teclasNormales(unsigned char key, int, int) {
-    if (key >= '1' && key <= '6') {
+    if (key >= '1' && key <= '7') {
         camaraSeleccionada = key - '1';
         glutPostRedisplay();
         return;
@@ -33,8 +56,8 @@ void teclasNormales(unsigned char key, int, int) {
         case 'a': case 'A': miNave.moverIzquierda(1.0f); break;
         case 'd': case 'D': miNave.moverDerecha(1.0f); break;
 
-        case 'q': case 'Q': miNave.rotar(-5.0f); break;
-        case 'e': case 'E': miNave.rotar(5.0f); break;
+        case 'q': case 'Q': miNave.rotar(5.0f); break;
+        case 'e': case 'E': miNave.rotar(-5.0f); break;
 
         case 'r': case 'R': miNave.moverArriba(1.0f); break;
         case 'f': case 'F': miNave.moverAbajo(1.0f); break;

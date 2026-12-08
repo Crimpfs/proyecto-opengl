@@ -2,7 +2,6 @@
 #define CAMARA_H
 
 #include <GL/glut.h>
-#include <cmath>
 #include "objetos.h"
 
 struct ViewportInfo {
@@ -11,7 +10,26 @@ struct ViewportInfo {
 
 class camara : public Objeto {
 private:
+    
     float yaw, pitch, roll;
+
+    void moverLocal(float dx, float dy, float dz) {
+        GLfloat matrizMovimiento[16];
+        glMatrixMode(GL_MODELVIEW);
+        glPushMatrix();
+        glLoadIdentity();
+        glTranslatef(x, y, z);
+        glRotatef(yaw,   0.0f, 1.0f, 0.0f);
+        glRotatef(pitch, 1.0f, 0.0f, 0.0f);
+        glRotatef(roll,  0.0f, 0.0f, 1.0f);
+        glTranslatef(dx, dy, dz);
+        glGetFloatv(GL_MODELVIEW_MATRIX, matrizMovimiento);
+        glPopMatrix();
+
+        x = matrizMovimiento[12];
+        y = matrizMovimiento[13];
+        z = matrizMovimiento[14];
+    }
 
 public:
     camara(float x, float y, float z, float yaw, float pitch, float roll) : Objeto(x, y, z) {
@@ -37,17 +55,11 @@ public:
     }
 
     void acercar() {
-        const float rad = 3.14159265f / 180.0f;
-        x -= sinf(yaw * rad) * cosf(pitch * rad) * 0.5f;
-        y += sinf(pitch * rad) * 0.5f;
-        z -= cosf(yaw * rad) * cosf(pitch * rad) * 0.5f;
+        moverLocal(0.0f, 0.0f, -0.5f);
     }
 
     void alejar() {
-        const float rad = 3.14159265f / 180.0f;
-        x += sinf(yaw * rad) * cosf(pitch * rad) * 0.5f;
-        y -= sinf(pitch * rad) * 0.5f;
-        z += cosf(yaw * rad) * cosf(pitch * rad) * 0.5f;
+        moverLocal(0.0f, 0.0f, 0.5f);
     }
 
     void moverPosicion(float dx, float dy, float dz) {
@@ -95,8 +107,8 @@ public:
         glPopMatrix();
     }
 };
-extern ViewportInfo viewportsCamaras[6];
-extern camara camaras[6];
+extern ViewportInfo viewportsCamaras[7];
+extern camara camaras[7];
 extern int ancho, alto;
 
 void redimensionar(int w, int h);

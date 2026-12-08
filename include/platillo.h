@@ -3,15 +3,27 @@
 
 #include "objetos.h" 
 #include <GL/glut.h>
-#include <cmath>
-#include <iostream>
-
-using namespace std;
 
 class Platillo : public Objeto {
 private:
     float yaw;
     float anguloBase;
+
+    void moverLocal(float dx, float dy, float dz) {
+        GLfloat matrizMovimiento[16];
+        glMatrixMode(GL_MODELVIEW);
+        glPushMatrix();
+        glLoadIdentity();
+        glTranslatef(x, y, z);
+        glRotatef(yaw, 0.0f, 1.0f, 0.0f);
+        glTranslatef(dx, dy, dz);
+        glGetFloatv(GL_MODELVIEW_MATRIX, matrizMovimiento);
+        glPopMatrix();
+
+        x = matrizMovimiento[12];
+        y = matrizMovimiento[13];
+        z = matrizMovimiento[14];
+    }
 
 public:
     Platillo(float x, float y, float z, float yaw, float anguloBase) : Objeto(x, y, z) {
@@ -24,41 +36,41 @@ public:
     float getAnguloBase() const { return this->anguloBase; }
 
     //sets
+    
     void setYaw(float yaw) { this->yaw = yaw; }
     void setAnguloBase(float anguloBase) { this->anguloBase = anguloBase; }
 
     // Metodos de movimiento y rotacion
     void moverAdelante(float distancia) {
-        x += sin(yaw * 3.14159265 / 180.0) * distancia;
-        z -= cos(yaw * 3.14159265 / 180.0) * distancia;
+        moverLocal(0.0f, 0.0f, -distancia);
     }
 
     void moverAtras(float distancia) {
-        x -= sin(yaw * 3.14159265 / 180.0) * distancia;
-        z += cos(yaw * 3.14159265 / 180.0) * distancia;
+        moverLocal(0.0f, 0.0f, distancia);
     }
 
     void moverIzquierda(float distancia) {
-        x -= cos(yaw * 3.14159265 / 180.0) * distancia;
-        z -= sin(yaw * 3.14159265 / 180.0) * distancia;
+        moverLocal(-distancia, 0.0f, 0.0f);
     }
 
     void moverDerecha(float distancia) {
-        x += cos(yaw * 3.14159265 / 180.0) * distancia;
-        z += sin(yaw * 3.14159265 / 180.0) * distancia;
+        moverLocal(distancia, 0.0f, 0.0f);
     }
 
-    void moverArriba(float distancia) { 
-        y += distancia; 
+    void moverArriba(float distancia) {
+        moverLocal(0.0f, distancia, 0.0f);
     }
 
-    void moverAbajo(float distancia) { 
-        y -= distancia; 
+    void moverAbajo(float distancia) {
+        moverLocal(0.0f, -distancia, 0.0f);
     }
 
-    void rotar(float grados) { 
-        yaw += grados; 
+    void rotar(float grados) {
+        yaw += grados;
     }
+
+    
+
 
     void animar() override {
         this->anguloBase += 0.5;
@@ -67,6 +79,11 @@ public:
     }
 
     void dibujar() override {
+        glPushMatrix();
+            glTranslatef(this->x, this->y, this->z);
+            glRotatef(this->yaw, 0.0, 1.0, 0.0);
+            glScalef(0.5, 0.5, 0.5);
+
         // Base
         glPushMatrix();
         glRotatef(anguloBase, 0.0, 1.0, 0.0);
@@ -100,6 +117,8 @@ public:
         glPushMatrix();
         glTranslatef(0.0, 3.5, -3.5);
         glutSolidSphere(0.5, 20, 20);
+        glPopMatrix();
+
         glPopMatrix();
     }
 };
